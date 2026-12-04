@@ -1,0 +1,1396 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>美丰影视_美丰影视官网_原创视频内容平台</title>
+<meta name="description" content="美丰影视官方网站，原创视频内容平台，深耕影视创作与社区内容生态，为创作者与企业提供高品质影像作品与专业服务。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2310130f'/%3E%3Cpath d='M20 16h10v32H20zM34 16h10l8 16-8 16H34l8-16z' fill='%23f2b03d'/%3E%3C/svg%3E">
+<style>
+:root{
+  --ink:#10130f;
+  --ink2:#1b211a;
+  --paper:#f6f3ea;
+  --sand:#e8e2d2;
+  --gold:#c9962c;
+  --gold-soft:#f0d79a;
+  --green:#2f4736;
+  --green-soft:#dfe8dc;
+  --muted:#6b7266;
+  --line:#d8d2c0;
+  --radius:14px;
+  --shadow:0 10px 30px rgba(16,19,15,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:132px}
+body{
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  background:var(--paper);
+  color:var(--ink);
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+.wrap{width:min(1180px,92vw);margin-inline:auto}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ===== 公告条 + 页头 吸顶 ===== */
+.sticky-top{position:sticky;top:0;z-index:60}
+.notice{
+  background:linear-gradient(90deg,var(--ink) 0%,var(--green) 60%,#3c5a44 100%);
+  color:#f3efe2;font-size:.82rem;letter-spacing:.02em;
+}
+.notice .wrap{display:flex;align-items:center;gap:.7rem;padding:.5rem 0;min-height:38px;flex-wrap:wrap}
+.notice .tag{
+  background:var(--gold);color:#17130a;font-weight:700;border-radius:999px;
+  padding:.08rem .55rem;font-size:.72rem;letter-spacing:.08em;white-space:nowrap;
+}
+.notice .txt{opacity:.94}
+.notice .txt strong{color:var(--gold-soft);font-weight:600}
+.notice a{margin-left:auto;color:var(--gold-soft);font-weight:600;white-space:nowrap;border-bottom:1px solid transparent}
+.notice a:hover{border-color:var(--gold-soft)}
+
+header.site{
+  background:rgba(246,243,234,.94);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav{display:flex;align-items:center;gap:1.2rem;padding:.7rem 0;min-height:66px}
+.brand{display:flex;align-items:center;gap:.6rem;flex-shrink:0}
+.brand .mark{
+  width:38px;height:38px;border-radius:10px;background:var(--ink);
+  display:grid;place-items:center;flex-shrink:0;
+}
+.brand .mark svg{width:22px;height:22px}
+.brand .name{font-weight:800;font-size:1.16rem;letter-spacing:.02em;line-height:1.15}
+.brand .name small{display:block;font-size:.6rem;letter-spacing:.28em;color:var(--muted);font-weight:600;margin-top:2px}
+nav.links{display:flex;gap:.2rem;margin-left:.6rem;flex-wrap:wrap}
+nav.links a{
+  padding:.42rem .72rem;border-radius:8px;font-size:.92rem;color:var(--ink2);
+  font-weight:500;transition:.18s;white-space:nowrap;
+}
+nav.links a:hover{background:var(--green-soft);color:var(--green)}
+.head-tools{margin-left:auto;display:flex;align-items:center;gap:.6rem}
+.search{position:relative;display:flex;align-items:center}
+.search input{
+  width:190px;border:1px solid var(--line);background:#fffdf6;border-radius:999px;
+  padding:.46rem .9rem .46rem 2rem;font-size:.86rem;color:var(--ink);outline:none;transition:.2s;
+}
+.search input:focus{border-color:var(--gold);width:230px;box-shadow:0 0 0 3px rgba(201,150,44,.16)}
+.search .ico{position:absolute;left:.68rem;top:50%;transform:translateY(-50%);color:var(--muted);font-size:.9rem;pointer-events:none}
+.search-result{
+  position:absolute;top:calc(100% + 6px);right:0;left:0;background:#fffdf6;border:1px solid var(--line);
+  border-radius:10px;box-shadow:var(--shadow);padding:.4rem;font-size:.82rem;display:none;z-index:80;
+}
+.search-result.show{display:block}
+.search-result p{padding:.32rem .5rem;border-radius:6px}
+.search-result p.hit{background:var(--green-soft);cursor:pointer}
+.search-result p.empty{color:var(--muted)}
+.btn{
+  display:inline-flex;align-items:center;gap:.4rem;border-radius:999px;padding:.55rem 1.1rem;
+  font-size:.88rem;font-weight:600;transition:.18s;white-space:nowrap;
+}
+.btn-gold{background:var(--gold);color:#17130a}
+.btn-gold:hover{background:#dda63c;transform:translateY(-1px)}
+.btn-ghost{border:1px solid var(--ink);color:var(--ink)}
+.btn-ghost:hover{background:var(--ink);color:var(--paper)}
+.burger{display:none;font-size:1.4rem;line-height:1;padding:.3rem .5rem;border-radius:8px;border:1px solid var(--line)}
+
+/* ===== 首屏 4:6 大幅图文 ===== */
+.hero{padding:clamp(2rem,4.5vw,3.6rem) 0 clamp(2rem,4vw,3rem);position:relative;overflow:hidden}
+.hero::before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(900px 380px at 88% -10%,rgba(201,150,44,.16),transparent 65%);
+  pointer-events:none;
+}
+.hero-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:clamp(1.4rem,3vw,2.8rem);align-items:center;position:relative}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.5rem;font-size:.76rem;letter-spacing:.14em;
+  color:var(--green);font-weight:700;background:var(--green-soft);border-radius:999px;padding:.3rem .8rem;margin-bottom:1rem;
+}
+.eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--green)}
+h1{
+  font-size:clamp(1.9rem,4vw,3.05rem);line-height:1.16;letter-spacing:-.01em;font-weight:800;
+  color:var(--ink);
+}
+h1 .accent{color:var(--gold);position:relative;white-space:nowrap}
+h1 .accent::after{
+  content:"";position:absolute;left:0;right:0;bottom:.06em;height:.28em;
+  background:rgba(201,150,44,.22);border-radius:2px;z-index:-1;
+}
+.hero-lead{margin-top:1rem;font-size:1rem;color:var(--ink2);max-width:34em}
+.hero-intro{
+  margin-top:1.1rem;font-size:.9rem;color:var(--muted);border-left:3px solid var(--gold);
+  padding-left:.9rem;max-width:36em;
+}
+.hero-intro strong{color:var(--green);font-weight:600}
+.actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.4rem}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;margin-top:1.6rem;border-top:1px solid var(--line);padding-top:1.1rem}
+.stat .num{font-size:clamp(1.3rem,2.4vw,1.7rem);font-weight:800;color:var(--green);letter-spacing:-.01em}
+.stat .num span{font-size:.7em;font-weight:700;color:var(--gold)}
+.stat .lab{font-size:.74rem;color:var(--muted);letter-spacing:.04em}
+.hero-visual{position:relative}
+.hero-visual figure{
+  border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);
+  background:var(--ink);
+}
+.hero-visual img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.hero-visual figcaption{
+  position:absolute;left:1rem;bottom:1rem;right:1rem;color:#f4f0e3;font-size:.8rem;
+  background:linear-gradient(90deg,rgba(16,19,15,.86),rgba(16,19,15,.35));
+  border-radius:10px;padding:.55rem .8rem;display:flex;justify-content:space-between;gap:1rem;align-items:center;
+  backdrop-filter:blur(4px);
+}
+.hero-visual figcaption b{color:var(--gold-soft);font-weight:600}
+.hero-badge{
+  position:absolute;top:-14px;right:18px;background:var(--gold);color:#17130a;font-weight:800;
+  font-size:.72rem;letter-spacing:.1em;padding:.32rem .7rem;border-radius:999px;box-shadow:var(--shadow);
+}
+
+/* ===== 通用 section ===== */
+section{padding:clamp(2.4rem,5vw,3.8rem) 0}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:1.4rem;flex-wrap:wrap;margin-bottom:1.8rem}
+.sec-head .kick{font-size:.74rem;letter-spacing:.2em;color:var(--gold);font-weight:700;margin-bottom:.35rem}
+h2{font-size:clamp(1.4rem,2.6vw,1.95rem);font-weight:800;letter-spacing:-.01em;line-height:1.25}
+h2 .sub{display:block;font-size:.82rem;font-weight:500;color:var(--muted);letter-spacing:.02em;margin-top:.4rem}
+.sec-head .more{font-size:.86rem;font-weight:600;color:var(--green);border-bottom:1px solid var(--gold);padding-bottom:2px;white-space:nowrap}
+.sec-head .more:hover{color:var(--gold)}
+.band{background:var(--sand)}
+.band-dark{background:var(--ink);color:#efeadd}
+.band-dark h2,.band-dark h3{color:#f6f3ea}
+.band-dark .sec-head .kick{color:var(--gold)}
+.band-dark .sec-head .more{color:var(--gold-soft);border-color:rgba(240,215,154,.5)}
+.divider{height:1px;background:var(--line);border:none}
+
+/* ===== 焦点内容 ===== */
+.focus-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:1.6rem}
+.focus-main{
+  background:#fffdf6;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  box-shadow:var(--shadow);transition:.22s;display:flex;flex-direction:column;
+}
+.focus-main:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(16,19,15,.14)}
+.focus-main figure img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.focus-main .pad{padding:1.2rem 1.35rem 1.4rem}
+.tag-row{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.7rem}
+.tag{font-size:.7rem;letter-spacing:.06em;background:var(--green-soft);color:var(--green);padding:.18rem .55rem;border-radius:999px;font-weight:600}
+.tag.gold{background:rgba(201,150,44,.16);color:#8a6412}
+.tag.dark{background:var(--ink);color:var(--gold-soft)}
+.focus-main h3{font-size:1.2rem;line-height:1.4;font-weight:800}
+.focus-main p{font-size:.88rem;color:var(--muted);margin-top:.6rem}
+.meta{display:flex;flex-wrap:wrap;gap:.9rem;font-size:.76rem;color:var(--muted);margin-top:.9rem;align-items:center}
+.meta .who{display:flex;align-items:center;gap:.4rem;font-weight:600;color:var(--ink2)}
+.avatar{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:.66rem;font-weight:800;color:#17130a;flex-shrink:0}
+.ops{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem}
+.op{
+  font-size:.78rem;border:1px solid var(--line);border-radius:999px;padding:.3rem .7rem;
+  display:inline-flex;align-items:center;gap:.3rem;color:var(--muted);background:#fffdf6;transition:.16s;
+}
+.op:hover{border-color:var(--gold);color:var(--ink)}
+.op.active{background:var(--gold);color:#17130a;border-color:var(--gold);font-weight:700}
+
+.focus-list{display:flex;flex-direction:column;gap:0}
+.focus-item{
+  display:grid;grid-template-columns:auto minmax(0,1fr);gap:1rem;padding:1.05rem .2rem;
+  border-bottom:1px dashed var(--line);align-items:start;transition:.18s;
+}
+.focus-item:first-child{padding-top:0}
+.focus-item:hover{background:rgba(223,232,220,.4)}
+.focus-item .no{font-size:1.3rem;font-weight:800;color:var(--gold);line-height:1.2;font-variant-numeric:tabular-nums;min-width:1.6em}
+.focus-item h3{font-size:.98rem;line-height:1.45;font-weight:700}
+.focus-item p{font-size:.82rem;color:var(--muted);margin-top:.3rem}
+.focus-item .meta{margin-top:.5rem}
+
+/* ===== 视频流：两列图文 ===== */
+.video-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem}
+.vcard{
+  background:#fffdf6;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  display:flex;flex-direction:column;transition:.22s;
+}
+.vcard:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.vcard figure{position:relative}
+.vcard figure img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.play{
+  position:absolute;inset:0;display:grid;place-items:center;background:rgba(16,19,15,.14);transition:.2s;
+}
+.vcard:hover .play{background:rgba(16,19,15,.3)}
+.play span{
+  width:46px;height:46px;border-radius:50%;background:rgba(246,243,234,.92);display:grid;place-items:center;
+  color:var(--ink);font-size:.9rem;box-shadow:0 6px 18px rgba(0,0,0,.25);
+}
+.dur{position:absolute;right:.6rem;bottom:.6rem;background:rgba(16,19,15,.82);color:#f3efe2;font-size:.68rem;padding:.1rem .42rem;border-radius:4px;letter-spacing:.04em}
+.vcard .pad{padding:1rem 1.15rem 1.15rem;display:flex;flex-direction:column;flex:1}
+.vcard h3{font-size:1rem;line-height:1.45;font-weight:700}
+.vcard p{font-size:.83rem;color:var(--muted);margin-top:.45rem;flex:1}
+.vcard .meta{margin-top:.7rem}
+.vlist{display:flex;flex-direction:column;margin-top:1.4rem;border-top:1px solid var(--line)}
+.vrow{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1rem;align-items:center;
+  padding:.85rem .3rem;border-bottom:1px solid var(--line);transition:.16s;
+}
+.vrow:hover{background:rgba(223,232,220,.45)}
+.vrow .left{display:flex;gap:.85rem;align-items:flex-start;min-width:0}
+.vrow .idx{font-size:.72rem;font-weight:800;color:var(--gold);min-width:1.6em;padding-top:.2rem;font-variant-numeric:tabular-nums}
+.vrow h3{font-size:.93rem;font-weight:700;line-height:1.45}
+.vrow .sub{font-size:.78rem;color:var(--muted);margin-top:.2rem;display:flex;gap:.7rem;flex-wrap:wrap}
+.vrow .sub b{color:var(--ink2);font-weight:600}
+.vrow .ops{margin-top:0;justify-content:flex-end}
+
+/* ===== 品牌解析 ===== */
+.explain{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:2.2rem;align-items:start}
+.explain h3{font-size:1.06rem;font-weight:800;margin:1.5rem 0 .5rem;display:flex;align-items:center;gap:.55rem}
+.explain h3:first-child{margin-top:0}
+.explain h3::before{content:"";width:18px;height:3px;border-radius:2px;background:var(--gold);flex-shrink:0}
+.explain p{font-size:.9rem;color:#3c4339;margin-bottom:.7rem}
+.explain p strong{color:var(--green);font-weight:600}
+.aside-card{
+  background:#fffdf6;border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem 1.35rem;
+  box-shadow:var(--shadow);position:sticky;top:150px;
+}
+.aside-card h3{font-size:.95rem;font-weight:800;margin-bottom:.9rem}
+.aside-card ul{list-style:none;display:flex;flex-direction:column;gap:.7rem}
+.aside-card li{display:flex;gap:.65rem;font-size:.83rem;color:var(--muted);align-items:flex-start}
+.aside-card li b{display:block;font-size:.86rem;color:var(--ink);font-weight:700;margin-bottom:.05rem}
+.aside-card li .ic{
+  width:24px;height:24px;border-radius:7px;background:var(--green-soft);color:var(--green);
+  display:grid;place-items:center;font-size:.72rem;flex-shrink:0;font-weight:800;
+}
+
+/* ===== 专题 ===== */
+.topic-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.3rem}
+.topic{
+  background:var(--ink);color:#efeadd;border-radius:var(--radius);padding:1.3rem 1.35rem;
+  display:flex;flex-direction:column;position:relative;overflow:hidden;transition:.22s;
+}
+.topic:nth-child(2){background:var(--green)}
+.topic:nth-child(3){background:#fffdf6;color:var(--ink);border:1px solid var(--line)}
+.topic:hover{transform:translateY(-3px)}
+.topic .status{font-size:.68rem;letter-spacing:.1em;color:var(--gold-soft);font-weight:700;margin-bottom:.5rem}
+.topic:nth-child(3) .status{color:var(--gold)}
+.topic h3{font-size:1.04rem;font-weight:800;line-height:1.4}
+.topic p{font-size:.82rem;opacity:.78;margin-top:.5rem}
+.topic ul{list-style:none;margin-top:.95rem;display:flex;flex-direction:column;gap:.45rem;flex:1}
+.topic li{font-size:.8rem;padding-left:.9rem;position:relative;opacity:.9;line-height:1.5}
+.topic li::before{content:"›";position:absolute;left:0;color:var(--gold);font-weight:800}
+.topic:nth-child(3) li::before{color:var(--gold)}
+
+/* ===== 作者矩阵：双列简介 ===== */
+.author-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem}
+.author{
+  display:grid;grid-template-columns:auto minmax(0,1fr);gap:1rem;background:#fffdf6;
+  border:1px solid var(--line);border-radius:var(--radius);padding:1.15rem 1.25rem;transition:.2s;
+}
+.author:hover{border-color:var(--gold);box-shadow:var(--shadow)}
+.author .big{
+  width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:1.05rem;
+  font-weight:800;flex-shrink:0;
+}
+.author h3{font-size:.98rem;font-weight:800;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.author h3 .field{font-size:.68rem;font-weight:600;background:var(--green-soft);color:var(--green);border-radius:999px;padding:.1rem .48rem}
+.author p{font-size:.82rem;color:var(--muted);margin-top:.4rem}
+.author .nums{display:flex;gap:1rem;margin-top:.6rem;font-size:.75rem;color:var(--muted)}
+.author .nums b{color:var(--ink);font-weight:700}
+.author .link{font-size:.76rem;font-weight:700;color:var(--green);margin-top:.6rem;display:inline-block;border-bottom:1px solid var(--gold)}
+.author .link:hover{color:var(--gold)}
+
+/* ===== 评价 ===== */
+.quote-wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem}
+.quote{
+  background:#fffdf6;border:1px solid var(--line);border-left:4px solid var(--gold);
+  border-radius:10px;padding:1.15rem 1.25rem;position:relative;
+}
+.quote:nth-child(even){border-left-color:var(--green)}
+.quote blockquote{font-size:.88rem;color:#3c4339;line-height:1.7}
+.quote .stars{color:var(--gold);font-size:.8rem;letter-spacing:.1em;margin-bottom:.45rem}
+.quote footer{display:flex;align-items:center;gap:.55rem;margin-top:.9rem;font-size:.78rem;color:var(--muted);flex-wrap:wrap}
+.quote footer b{color:var(--ink2);font-weight:700}
+.quote .src{font-size:.7rem;background:var(--sand);border-radius:999px;padding:.1rem .5rem}
+
+/* ===== 榜单 ===== */
+.rank-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem}
+.rank{background:#fffdf6;border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem 1.25rem}
+.rank h3{font-size:.95rem;font-weight:800;display:flex;align-items:center;gap:.5rem;margin-bottom:.8rem}
+.rank h3 .badge{font-size:.64rem;background:var(--ink);color:var(--gold-soft);border-radius:999px;padding:.1rem .5rem;font-weight:700;letter-spacing:.05em}
+.rank ol{list-style:none;display:flex;flex-direction:column;gap:.6rem;counter-reset:r}
+.rank li{display:flex;gap:.6rem;align-items:baseline;font-size:.83rem;counter-increment:r}
+.rank li::before{
+  content:counter(r);font-weight:800;color:var(--gold);font-size:.8rem;width:1.2em;flex-shrink:0;
+  font-variant-numeric:tabular-nums;
+}
+.rank li b{font-weight:600;color:var(--ink)}
+.rank li span{margin-left:auto;color:var(--muted);font-size:.74rem;white-space:nowrap}
+
+/* ===== 动态 & 合作 ===== */
+.two-col{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:2rem;align-items:start}
+.timeline{list-style:none;display:flex;flex-direction:column;gap:0}
+.timeline li{
+  display:grid;grid-template-columns:auto minmax(0,1fr);gap:1rem;padding:.9rem 0;
+  border-bottom:1px dashed var(--line);
+}
+.timeline li:last-child{border-bottom:none}
+.timeline .date{font-size:.74rem;font-weight:800;color:var(--gold);letter-spacing:.04em;white-space:nowrap;padding-top:.15rem;font-variant-numeric:tabular-nums}
+.timeline h3{font-size:.92rem;font-weight:700;line-height:1.45}
+.timeline p{font-size:.8rem;color:var(--muted);margin-top:.25rem}
+.partners{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
+.partner{
+  display:flex;align-items:center;gap:.65rem;border:1px solid var(--line);background:#fffdf6;
+  border-radius:10px;padding:.7rem .85rem;font-size:.84rem;font-weight:600;transition:.18s;
+}
+.partner:hover{border-color:var(--gold);background:#fff}
+.partner .dot{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-size:.72rem;font-weight:800;flex-shrink:0}
+
+/* ===== FAQ ===== */
+.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem 1.2rem}
+details{
+  background:#fffdf6;border:1px solid var(--line);border-radius:10px;padding:0 .95rem;
+  transition:.18s;
+}
+details[open]{border-color:var(--gold);box-shadow:0 6px 18px rgba(16,19,15,.07)}
+summary{
+  cursor:pointer;list-style:none;font-size:.88rem;font-weight:700;padding:.8rem 1.4rem .8rem 0;
+  position:relative;line-height:1.5;
+}
+summary::-webkit-details-marker{display:none}
+summary::after{
+  content:"+";position:absolute;right:0;top:50%;transform:translateY(-50%);
+  font-size:1.1rem;font-weight:700;color:var(--gold);transition:.2s;
+}
+details[open] summary::after{content:"–"}
+details p{font-size:.83rem;color:var(--muted);padding:0 0 .85rem;line-height:1.7}
+
+/* ===== 投稿 CTA ===== */
+.cta{
+  background:linear-gradient(115deg,var(--ink) 0%,#24352a 55%,var(--green) 100%);
+  border-radius:20px;color:#f4f0e3;padding:clamp(1.8rem,4vw,2.8rem);display:grid;
+  grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:2rem;align-items:center;
+  position:relative;overflow:hidden;
+}
+.cta::after{
+  content:"";position:absolute;right:-80px;top:-80px;width:260px;height:260px;border-radius:50%;
+  background:radial-gradient(circle,rgba(201,150,44,.35),transparent 70%);
+}
+.cta h2{color:#f9f6ea;position:relative}
+.cta p{font-size:.88rem;opacity:.82;margin-top:.7rem;max-width:34em;position:relative}
+.cta .actions{margin-top:1.3rem;position:relative}
+.cta .btn-ghost{border-color:#f0d79a;color:#f0d79a}
+.cta .btn-ghost:hover{background:#f0d79a;color:var(--ink)}
+.cta-side{position:relative;z-index:1}
+.cta-side ul{list-style:none;display:flex;flex-direction:column;gap:.65rem}
+.cta-side li{display:flex;gap:.6rem;font-size:.83rem;opacity:.9;align-items:flex-start}
+.cta-side li .k{color:var(--gold-soft);font-weight:800;font-size:.72rem;letter-spacing:.08em;flex-shrink:0;padding-top:.16rem}
+
+/* ===== 页脚 ===== */
+footer.site{
+  background:var(--ink);color:#cfc9b9;margin-top:0;padding:clamp(2.2rem,4vw,3.2rem) 0 1.4rem;
+}
+.foot-grid{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:2rem}
+.foot-brand .brand .name{color:#f6f3ea}
+.foot-brand .brand .name small{color:#8d9587}
+.foot-brand p{font-size:.82rem;margin-top:.9rem;line-height:1.8;max-width:26em;color:#a9b1a1}
+.foot-col h3{font-size:.8rem;letter-spacing:.14em;color:var(--gold-soft);font-weight:700;margin-bottom:.85rem}
+.foot-col ul{list-style:none;display:flex;flex-direction:column;gap:.5rem}
+.foot-col li,.foot-col a{font-size:.82rem;color:#b7bdb0}
+.foot-col a:hover{color:var(--gold-soft)}
+.foot-bottom{
+  border-top:1px solid rgba(246,243,234,.14);margin-top:2rem;padding-top:1.1rem;
+  display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.75rem;color:#8d9587;
+}
+.foot-bottom a{color:#8d9587}
+.foot-bottom a:hover{color:var(--gold-soft)}
+
+/* ===== 浮动按钮 & Toast & 弹窗 ===== */
+.to-top{
+  position:fixed;right:1.1rem;bottom:1.1rem;width:44px;height:44px;border-radius:50%;
+  background:var(--ink);color:var(--gold-soft);display:grid;place-items:center;font-size:1rem;
+  box-shadow:0 8px 22px rgba(16,19,15,.28);opacity:0;pointer-events:none;transition:.25s;z-index:70;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{background:var(--green)}
+.toast{
+  position:fixed;left:50%;bottom:1.6rem;transform:translate(-50%,20px);background:var(--ink);color:#f6f3ea;
+  padding:.6rem 1.15rem;border-radius:999px;font-size:.82rem;box-shadow:0 10px 28px rgba(16,19,15,.3);
+  opacity:0;pointer-events:none;transition:.25s;z-index:90;white-space:nowrap;max-width:90vw;overflow:hidden;text-overflow:ellipsis;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal-mask{
+  position:fixed;inset:0;background:rgba(16,19,15,.55);backdrop-filter:blur(3px);z-index:100;
+  display:none;place-items:center;padding:1.2rem;
+}
+.modal-mask.show{display:grid}
+.modal{
+  background:var(--paper);border-radius:16px;width:min(460px,100%);padding:1.5rem 1.6rem;box-shadow:0 24px 60px rgba(0,0,0,.35);
+  max-height:86vh;overflow:auto;
+}
+.modal h3{font-size:1.05rem;font-weight:800;margin-bottom:.7rem}
+.modal p{font-size:.85rem;color:var(--muted);line-height:1.7}
+.modal .close{float:right;font-size:1.2rem;line-height:1;color:var(--muted);padding:.1rem .3rem}
+.modal .close:hover{color:var(--ink)}
+.modal .field{margin-top:1rem}
+.modal label{display:block;font-size:.78rem;font-weight:700;margin-bottom:.35rem}
+.modal input,.modal textarea{
+  width:100%;border:1px solid var(--line);border-radius:9px;padding:.55rem .75rem;font-size:.85rem;
+  font-family:inherit;background:#fffdf6;outline:none;resize:vertical;
+}
+.modal input:focus,.modal textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,150,44,.15)}
+.modal .actions{margin-top:1.15rem}
+.share-row{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+.share-row button{
+  flex:1;min-width:88px;border:1px solid var(--line);border-radius:9px;padding:.55rem .5rem;font-size:.8rem;
+  font-weight:600;background:#fffdf6;transition:.18s;
+}
+.share-row button:hover{border-color:var(--gold);background:#fff}
+
+/* ===== 响应式 ===== */
+@media (max-width:980px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-visual{order:-1}
+  .focus-grid,.explain,.two-col,.cta{grid-template-columns:1fr}
+  .topic-grid,.rank-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .aside-card{position:static}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:760px){
+  html{scroll-padding-top:118px}
+  nav.links{
+    display:none;position:absolute;left:0;right:0;top:100%;background:var(--paper);
+    border-bottom:1px solid var(--line);padding:.6rem .8rem;flex-direction:column;gap:.15rem;
+    box-shadow:0 14px 26px rgba(16,19,15,.12);
+  }
+  nav.links.open{display:flex}
+  nav.links a{padding:.6rem .7rem}
+  .burger{display:block}
+  .search input{width:132px}
+  .search input:focus{width:150px}
+  .head-tools .btn-gold{display:none}
+  .video-cols,.author-cols,.quote-wrap,.faq,.partners{grid-template-columns:1fr}
+  .topic-grid,.rank-grid{grid-template-columns:1fr}
+  .vrow{grid-template-columns:1fr}
+  .vrow .ops{justify-content:flex-start}
+  .foot-grid{grid-template-columns:1fr}
+  .hero-visual figcaption{font-size:.72rem;flex-direction:column;align-items:flex-start;gap:.2rem}
+  .notice .wrap{font-size:.75rem}
+  .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:420px){
+  .stats{grid-template-columns:1fr 1fr}
+  .hero-visual .hero-badge{right:8px}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<!-- S1 公告条 + 页头 -->
+<div class="sticky-top">
+  <div class="notice">
+    <div class="wrap">
+      <span class="tag">新增</span>
+      <span class="txt"><strong>《山城十二帧》第二季</strong>正式上线，首批 4 集已在原创频道更新；社区「冬日影像征集」同步开启投稿。</span>
+      <a href="#updates">查看动态 →</a>
+    </div>
+  </div>
+  <header class="site">
+    <div class="wrap nav">
+      <a class="brand" href="#top" aria-label="美丰影视官方网站首页">
+        <span class="mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><path d="M20 14h10v36H20zM34 14h10l9 18-9 18H34l9-18z" fill="#f2b03d"/></svg>
+        </span>
+        <span class="name">美丰影视<small>MEIFENG FILM</small></span>
+      </a>
+      <nav class="links" id="mainNav" aria-label="主导航">
+        <a href="#pick">精选</a>
+        <a href="#videos">原创视频</a>
+        <a href="#explain">关于我们</a>
+        <a href="#topics">专题企划</a>
+        <a href="#creators">创作者</a>
+        <a href="#voices">社区评价</a>
+        <a href="#updates">企业动态</a>
+        <a href="#faq">帮助</a>
+      </nav>
+      <div class="head-tools">
+        <div class="search">
+          <span class="ico" aria-hidden="true">⌕</span>
+          <input id="searchInput" type="search" placeholder="搜索影片、专题、创作者" aria-label="站内搜索">
+          <div class="search-result" id="searchResult" role="status" aria-live="polite"></div>
+        </div>
+        <button class="btn btn-gold" id="submitBtn">投稿</button>
+        <button class="burger" id="burger" aria-label="展开导航" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+</div>
+
+<main id="top">
+
+  <!-- S2 品牌首屏 -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="dot"></span>官方网站 · ORIGINAL VIDEO PLATFORM</span>
+        <h1 id="heroTitle">美丰影视：让每一部<span class="accent">原创影像</span>被认真看见</h1>
+        <p class="hero-lead">美丰影视是深耕影像创作与内容生态的视频品牌，以原创为核心、以社区为土壤，为创作者与企业提供专业、高清、正版的影像发布与传播服务。</p>
+        <p class="hero-intro"><strong>企业简介：</strong>美丰影视官网面向影像创作者、内容机构与品牌客户开放，围绕纪录、访谈、生活方式与行业观察构建多元内容矩阵。平台坚持「用户至上、匠心製作」，配备审片、调色、字幕与版权服务团队，累计服务创作者与品牌方数百家，持续以真实、温暖、有力量的影像，陪伴社区一起成长。</p>
+        <div class="actions">
+          <a class="btn btn-gold" href="#videos">观看原创视频</a>
+          <a class="btn btn-ghost" href="#creators">认识创作者</a>
+          <a class="btn btn-ghost" href="#topics">专题企划</a>
+        </div>
+        <div class="stats" aria-label="核心数据">
+          <div class="stat"><div class="num">1,280<span>+</span></div><div class="lab">原创影像作品</div></div>
+          <div class="stat"><div class="num">460<span>万</span></div><div class="lab">社区累计观看</div></div>
+          <div class="stat"><div class="num">96<span>%</span></div><div class="lab">创作者续约率</div></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <span class="hero-badge">官方发布 · 高清正版</span>
+        <figure>
+          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 500'%3E%3Cdefs%3E%3ClinearGradient id='sky' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23181d18'/%3E%3Cstop offset='1' stop-color='%232f4736'/%3E%3C/linearGradient%3E%3ClinearGradient id='mist' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%23c9962c' stop-opacity='0'/%3E%3Cstop offset='.5' stop-color='%23f0d79a' stop-opacity='.55'/%3E%3Cstop offset='1' stop-color='%23c9962c' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='800' height='500' fill='url(%23sky)'/%3E%3Ccircle cx='590' cy='150' r='72' fill='%23f0d79a' opacity='.9'/%3E%3Cpath d='M0 360 L120 250 L230 320 L340 190 L470 330 L600 240 L720 320 L800 270 L800 500 L0 500 Z' fill='%2310130f' opacity='.85'/%3E%3Cpath d='M0 420 L110 350 L240 405 L370 320 L500 410 L640 340 L800 400 L800 500 L0 500 Z' fill='%2324372c'/%3E%3Crect x='0' y='300' width='800' height='60' fill='url(%23mist)'/%3E%3Cg fill='%23f0d79a' opacity='.55'%3E%3Crect x='330' y='455' width='140' height='3'/%3E%3Crect x='380' y='470' width='40' height='3'/%3E%3C/g%3E%3Cg fill='%2310130f'%3E%3Crect x='40' y='440' width='6' height='60'/%3E%3Crect x='60' y='430' width='6' height='70'/%3E%3C/g%3E%3C/svg%3E" alt="美丰影视原创纪录影像《山城十二帧》主视觉：暮色下的山脊与金色日光" width="800" height="500">
+          <figcaption><span>本周主推 · <b>《山城十二帧》第二季</b></span><span>纪录 / 在地文化</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- S3 主内容入口：焦点内容 -->
+  <section id="pick" class="band" aria-labelledby="pickTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="kick">FOCUS / 焦点内容</div>
+          <h2 id="pickTitle">美丰影视本周焦点<span class="sub">编辑精选 4 部原创影像，企业级审片与调色标准出品</span></h2>
+        </div>
+        <a class="more" href="#videos">全部原创视频 →</a>
+      </div>
+      <div class="focus-grid">
+        <article class="focus-main">
+          <figure>
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 450'%3E%3Cdefs%3E%3ClinearGradient id='dusk' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23d9c9a6'/%3E%3Cstop offset='1' stop-color='%237f8f74'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='800' height='450' fill='url(%23dusk)'/%3E%3Cg fill='%2324372c' opacity='.9'%3E%3Crect x='90' y='120' width='120' height='250'/%3E%3Crect x='220' y='70' width='90' height='300'/%3E%3Crect x='320' y='160' width='140' height='210'/%3E%3Crect x='480' y='100' width='110' height='270'/%3E%3Crect x='610' y='180' width='120' height='190'/%3E%3C/g%3E%3Cg fill='%23f0d79a'%3E%3Crect x='110' y='145' width='18' height='22'/%3E%3Crect x='150' y='145' width='18' height='22'/%3E%3Crect x='240' y='100' width='16' height='20'/%3E%3Crect x='270' y='100' width='16' height='20'/%3E%3Crect x='340' y='190' width='18' height='22'/%3E%3Crect x='390' y='190' width='18' height='22'/%3E%3Crect x='500' y='130' width='16' height='20'/%3E%3Crect x='550' y='130' width='16' height='20'/%3E%3Crect x='630' y='210' width='16' height='20'/%3E%3C/g%3E%3Crect x='0' y='390' width='800' height='60' fill='%2310130f'/%3E%3Ccircle cx='690' cy='70' r='38' fill='%23f0d79a' opacity='.85'/%3E%3C/svg%3E" alt="《山城十二帧》第二季封面：黄昏楼宇与亮起的窗格" width="800" height="450">
+          </figure>
+          <div class="pad">
+            <div class="tag-row"><span class="tag gold">本周首推</span><span class="tag">纪录</span><span class="tag">在地文化</span></div>
+            <h3>《山城十二帧》第二季：在老街的尽头，记录十二种慢下来的生活</h3>
+            <p>摄制组用 90 天跟拍十二条老街，从清晨的面摊到深夜的修表铺。全片 4K 高清调色，保留街巷原声，呈现真实、温暖的在地影像。第二季新增「人物回访」章节，追踪第一季主人公一年后的生活变化。</p>
+            <div class="meta">
+              <span class="who"><span class="avatar" style="background:%23f0d79a">林</span>林砚舟</span>
+              <span>2026-11-28 发布</span>
+              <span>时长 26:40</span>
+              <span>播放 38.6万</span>
+            </div>
+            <div class="ops">
+              <button class="op like-btn" data-count="3862"><span aria-hidden="true">♥</span> 点赞 <b>3862</b></button>
+              <button class="op fav-btn"><span aria-hidden="true">☆</span> 收藏</button>
+              <button class="op share-btn">分享</button>
+              <button class="op copy-btn" data-title="山城十二帧 第二季">复制链接</button>
+            </div>
+          </div>
+        </article>
+        <div class="focus-list">
+          <article class="focus-item">
+            <span class="no">02</span>
+            <div>
+              <h3>《光的配方》调色实战：从 LOG 素材到电影感画面的四步流程</h3>
+              <p>美丰影视后期团队公开内部调色 SOP，附三组对照素材与色卡参数。</p>
+              <div class="meta"><span>教程干货</span><span>·</span><span>播放 21.4万</span><span>·</span><span>12:18</span></div>
+            </div>
+          </article>
+          <article class="focus-item">
+            <span class="no">03</span>
+            <div>
+              <h3>与导演陈叙的 47 分钟：小成本短片如何进入影展视野</h3>
+              <p>访谈摘录涵盖剧本打磨、选角、现场调度与后期投递的完整路径。</p>
+              <div class="meta"><span>人物访谈</span><span>·</span><span>播放 17.2万</span><span>·</span><span>47:02</span></div>
+            </div>
+          </article>
+          <article class="focus-item">
+            <span class="no">04</span>
+            <div>
+              <h3>《一城一味》第三集：巷子深处的十平米厨房与三十年老卤</h3>
+              <p>美食纪录系列，探访城市里被时间留下的小店与手艺人。</p>
+              <div class="meta"><span>美食烹饪</span><span>·</span><span>播放 15.8万</span><span>·</span><span>18:35</span></div>
+            </div>
+          </article>
+          <article class="focus-item">
+            <span class="no">05</span>
+            <div>
+              <h3>创作者幕后：一次 12 小时的山野拍摄，我们带了什么器材</h3>
+              <p>户外拍摄装备清单、电池管理与极端天气下的备份策略。</p>
+              <div class="meta"><span>创作幕后</span><span>·</span><span>播放 12.6万</span><span>·</span><span>09:44</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S3 视频内容：两列图文 + 文字列表 -->
+  <section id="videos" aria-labelledby="videoTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="kick">ORIGINAL / 原创视频</div>
+          <h2 id="videoTitle">美丰影视原创视频库<span class="sub">精选 2 部配图重点内容与 5 条文字索引，覆盖纪录、访谈与实用技巧</span></h2>
+        </div>
+        <a class="more" href="#topics">按专题浏览 →</a>
+      </div>
+
+      <div class="video-cols">
+        <article class="vcard">
+          <figure>
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 450'%3E%3Crect width='800' height='450' fill='%23c9962c'/%3E%3Cg fill='%2310130f' opacity='.85'%3E%3Crect x='0' y='300' width='800' height='150'/%3E%3C/g%3E%3Cg fill='%23f6f3ea'%3E%3Ccircle cx='250' cy='140' r='46'/%3E%3Ccircle cx='250' cy='140' r='28' fill='%23c9962c'/%3E%3Crect x='330' y='70' width='8' height='180' rx='4'/%3E%3Cpath d='M370 100h140v18H370zM370 150h190v14H370zM370 190h110v14H370z'/%3E%3C/g%3E%3Cg fill='%23f0d79a'%3E%3Crect x='60' y='340' width='260' height='10' rx='5'/%3E%3Crect x='60' y='370' width='180' height='10' rx='5'/%3E%3C/g%3E%3C/svg%3E" alt="《一城一味》美食纪录封面：暖金色调与锅具剪影" width="800" height="450">
+            <span class="play" aria-hidden="true"><span>▶</span></span>
+            <span class="dur">18:35</span>
+          </figure>
+          <div class="pad">
+            <div class="tag-row"><span class="tag">美食烹饪</span><span class="tag gold">编辑精选</span></div>
+            <h3>《一城一味》第三集：十平米厨房里的三十年老卤</h3>
+            <p>清晨四点的备料、午后收汁的火候、深夜收摊后的清扫，一集完整记录小店的日常节奏。全片保留环境声，并附店主口述的卤水养护手记。</p>
+            <div class="meta"><span class="who"><span class="avatar" style="background:%23dfe8dc">苏</span>苏晚棠</span><span>播放 15.8万</span><span>点赞 6,214</span></div>
+            <div class="ops">
+              <button class="op like-btn" data-count="6214"><span aria-hidden="true">♥</span> 点赞 <b>6214</b></button>
+              <button class="op fav-btn"><span aria-hidden="true">☆</span> 收藏</button>
+              <button class="op share-btn">分享</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="vcard">
+          <figure>
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 450'%3E%3Crect width='800' height='450' fill='%232f4736'/%3E%3Cg stroke='%23dfe8dc' stroke-width='2' opacity='.7'%3E%3Cpath d='M0 120 L200 90 L400 140 L600 100 L800 130'/%3E%3Cpath d='M0 200 L180 170 L380 220 L580 180 L800 210'/%3E%3Cpath d='M0 280 L220 250 L420 300 L620 260 L800 290'/%3E%3C/g%3E%3Cg fill='%23f0d79a'%3E%3Ccircle cx='620' cy='90' r='40'/%3E%3C/g%3E%3Cg fill='%2310130f'%3E%3Cpath d='M120 450 L180 260 L240 450 Z'/%3E%3Cpath d='M300 450 L370 230 L440 450 Z'/%3E%3C/g%3E%3C/svg%3E" alt="《光的配方》调色教程封面：山形线与金色光点的抽象构成" width="800" height="450">
+            <span class="play" aria-hidden="true"><span>▶</span></span>
+            <span class="dur">12:18</span>
+          </figure>
+          <div class="pad">
+            <div class="tag-row"><span class="tag">教程干货</span><span class="tag">创作幕后</span></div>
+            <h3>《光的配方》调色实战：四步流程还原电影感画面</h3>
+            <p>从一级校正到风格化 LUT，美丰影视后期团队拆解真实项目的调色时间线，并给出适合新手的低配置替代方案与色卡参考。</p>
+            <div class="meta"><span class="who"><span class="avatar" style="background:%23f0d79a">程</span>程未</span><span>播放 21.4万</span><span>点赞 9,180</span></div>
+            <div class="ops">
+              <button class="op like-btn" data-count="9180"><span aria-hidden="true">♥</span> 点赞 <b>9180</b></button>
+              <button class="op fav-btn"><span aria-hidden="true">☆</span> 收藏</button>
+              <button class="op share-btn">分享</button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="vlist">
+        <div class="vrow">
+          <div class="left">
+            <span class="idx">01</span>
+            <div>
+              <h3>《城市走读》第十期：沿河而建的旧厂房，如何变成社区影像空间</h3>
+              <div class="sub"><span>城市探索</span><b>林砚舟</b><span>播放 9.6万</span><span>14:22</span></div>
+            </div>
+          </div>
+          <div class="ops">
+            <button class="op like-btn" data-count="2870"><span aria-hidden="true">♥</span> <b>2870</b></button>
+            <button class="op fav-btn"><span aria-hidden="true">☆</span></button>
+            <button class="op share-btn">分享</button>
+          </div>
+        </div>
+        <div class="vrow">
+          <div class="left">
+            <span class="idx">02</span>
+            <div>
+              <h3>《匠人手记》木工篇：一把椅子的 28 道工序与 16 天等待</h3>
+              <div class="sub"><span>手作DIY</span><b>周慕之</b><span>播放 8.3万</span><span>22:05</span></div>
+            </div>
+          </div>
+          <div class="ops">
+            <button class="op like-btn" data-count="2415"><span aria-hidden="true">♥</span> <b>2415</b></button>
+            <button class="op fav-btn"><span aria-hidden="true">☆</span></button>
+            <button class="op share-btn">分享</button>
+          </div>
+        </div>
+        <div class="vrow">
+          <div class="left">
+            <span class="idx">03</span>
+            <div>
+              <h3>《深夜电台》第七夜：关于离开与返回的六通电话</h3>
+              <div class="sub"><span>情感故事</span><b>顾念安</b><span>播放 11.2万</span><span>31:40</span></div>
+            </div>
+          </div>
+          <div class="ops">
+            <button class="op like-btn" data-count="3520"><span aria-hidden="true">♥</span> <b>3520</b></button>
+            <button class="op fav-btn"><span aria-hidden="true">☆</span></button>
+            <button class="op share-btn">分享</button>
+          </div>
+        </div>
+        <div class="vrow">
+          <div class="left">
+            <span class="idx">04</span>
+            <div>
+              <h3>《器材间》实测：三种低成本补光方案在室内访谈中的差别</h3>
+              <div class="sub"><span>深度测评</span><b>程未</b><span>播放 7.4万</span><span>10:36</span></div>
+            </div>
+          </div>
+          <div class="ops">
+            <button class="op like-btn" data-count="1980"><span aria-hidden="true">♥</span> <b>1980</b></button>
+            <button class="op fav-btn"><span aria-hidden="true">☆</span></button>
+            <button class="op share-btn">分享</button>
+          </div>
+        </div>
+        <div class="vrow">
+          <div class="left">
+            <span class="idx">05</span>
+            <div>
+              <h3>《山野来信》秋季篇：海拔 1800 米的云海与一场临时起意的露营</h3>
+              <div class="sub"><span>户外活动</span><b>苏晚棠</b><span>播放 13.7万</span><span>19:58</span></div>
+            </div>
+          </div>
+          <div class="ops">
+            <button class="op like-btn" data-count="4106"><span aria-hidden="true">♥</span> <b>4106</b></button>
+            <button class="op fav-btn"><span aria-hidden="true">☆</span></button>
+            <button class="op share-btn">分享</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- M15 品牌解析 / 关键词解析 -->
+  <section id="explain" class="band" aria-labelledby="explainTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="kick">ABOUT / 品牌深度解析</div>
+          <h2 id="explainTitle">读懂美丰影视：一个视频品牌的成长逻辑<span class="sub">从一间剪辑室到持续运营的内容生态</span></h2>
+        </div>
+      </div>
+      <div class="explain">
+        <div>
+          <h3>从剪辑室出发的原创影像基因</h3>
+          <p>美丰影视最初只是一间不足三十平方米的剪辑室，几位纪录片爱好者用一台旧机器完成第一部短片。正是这段经历，决定了这个视频品牌后来的选择：把<strong>原创</strong>放在所有业务之前，把「是否值得被留下」作为项目立项的第一道门槛。今天的美丰影视官网，仍然保留着当年的审片流程——每一部作品都要经过内容、画面、声音与版权四道检查，才会出现在首页。</p>
+          <p>在内容结构上，我们坚持三条主线并行：纪录与人物访谈负责沉淀深度，生活方式与实用技巧负责日常陪伴，行业观察与深度测评负责提供判断。三条主线不互相替代，而是共同构成一个可被长期浏览的内容生态。对创作者而言，这意味着选题不会被流量逻辑单一绑定；对观众而言，这意味着打开美丰影视，能看到不止一种节奏的影像。</p>
+
+          <h3>以专业标准打磨每一帧画面</h3>
+          <p>专业不是口号，而是可以被检查的细节。美丰影视对所有官方发布内容执行统一的画面与声音规范：交付母版不低于 4K，字幕遵循统一字号与安全边距，环境声与配乐分层混音，片头片尾保留统一的品牌标识。我们为创作者提供调色、混音与字幕支持，也提供一次免费的成片诊断，帮助作品在上线前解决最容易被忽略的技术问题。</p>
+          <p>与此同时，平台建立了可追溯的版权档案：素材授权、音乐授权、肖像授权分别归档，重要项目额外留存工程文件。正版与高清不只是观众体验，更是对创作者劳动的尊重。美丰影视希望通过这套标准，让「专业」成为社区里可以被学习、被复用的公共经验，而不只是少数团队的专属能力。</p>
+
+          <h3>一个持续运转的创作者社区</h3>
+          <p>社区是美丰影视的另一条生命线。我们不把创作者当作内容供给方，而是当作共同成长的伙伴。平台设置了新人扶持、月度命题创作、作品互评与线下看片会四种机制：新人可以带着未完成的作品来，获得一次一对一的结构建议；成熟创作者可以参与命题创作，与不同领域的同行交换方法；每月的互评环节，让评论从「好看」变成「为什么好看」。</p>
+          <p>这种持续运营带来的变化是缓慢但真实的。有创作者从手机拍摄起步，两年后完成了第一部院线长度的纪录长片；也有品牌方从一次短片合作开始，最终与平台共同发起了长期的青年影像计划。社区的价值不在于热闹，而在于让每一次上传、每一次下载、每一次投票，都真正指向下一部更好的作品。</p>
+
+          <h3>企业级服务与品牌责任</h3>
+          <p>面向企业客户，美丰影视提供从策划、拍摄到分发的一体化影像服务，覆盖品牌故事片、产品短片、人物访谈与活动记录。我们坚持在合同阶段明确交付标准与素材归属，在项目结束后提供完整的素材归档，让企业影像资产可以被长期复用。行业领先不意味着规模最大，而意味着流程最清晰、交付最稳定、沟通最省心。</p>
+          <p>作为一家持续运营的影像企业，我们也承担相应的社会责任：为公益机构提供年度免费拍摄名额，为在校学生开放实习与工作坊，为地方文化记录项目提供设备与后期支持。我们相信，一个值得信赖的品牌，应该在作品之外也留下痕迹。美丰影视愿意用长期的耐心，把这些事情一件一件做下去。</p>
+        </div>
+        <aside class="aside-card">
+          <h3>品牌速览</h3>
+          <ul>
+            <li><span class="ic">01</span><div><b>原创优先</b>四道审片流程，官方发布内容统一画面与声音规范。</div></li>
+            <li><span class="ic">02</span><div><b>专业后期</b>调色、混音、字幕与版权档案一体化支持。</div></li>
+            <li><span class="ic">03</span><div><b>社区共创</b>新人扶持、命题创作、作品互评与线下看片会。</div></li>
+            <li><span class="ic">04</span><div><b>企业服务</b>策划、拍摄、分发全链路，素材长期归档。</div></li>
+            <li><span class="ic">05</span><div><b>社会责任</b>公益拍摄名额、校园工作坊与地方文化记录支持。</div></li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- M4 专题企划 -->
+  <section id="topics" aria-labelledby="topicTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="kick">SERIES / 专题企划</div>
+          <h2 id="topicTitle">美丰影视专题企划<span class="sub">三个长期更新的原创企划，持续记录真实的人与地方</span></h2>
+        </div>
+        <a class="more" href="#updates">企划更新节奏 →</a>
+      </div>
+      <div class="topic-grid">
+        <article class="topic">
+          <div class="status">更新中 · 已上线 8 集</div>
+          <h3>《山城十二帧》在地文化纪录企划</h3>
+          <p>以十二个街区为坐标，记录正在消失的手艺、店铺与邻里关系，每集 20 分钟以上。</p>
+          <ul>
+            <li>第二季第 1 集：老街尽头的修表铺</li>
+            <li>第二季第 2 集：凌晨四点的面摊与守夜人</li>
+            <li>第二季第 3 集：一间开了三十年的旧书店</li>
+          </ul>
+        </article>
+        <article class="topic">
+          <div class="status">征集中 · 投稿截止 12 月 20 日</div>
+          <h3>「冬日影像征集」社区共创计划</h3>
+          <p>面向所有创作者征集 3 至 10 分钟的冬日短片，入选作品将在官网首页展映并获得后期支持。</p>
+          <ul>
+            <li>主题方向：温暖、陪伴、真实的日常</li>
+            <li>入选扶持：调色与混音各一次</li>
+            <li>展映安排：12 月下旬起分批上线</li>
+          </ul>
+        </article>
+        <article class="topic">
+          <div class="status">已完结 · 全 6 集</div>
+          <h3>《匠人手记》手作与工艺访谈</h3>
+          <p>走进木工、漆器、金工与织物四类工坊，用长镜头记录一次完整的制作过程。</p>
+          <ul>
+            <li>木工篇：一把椅子的 28 道工序</li>
+            <li>漆器篇：等待干燥的三个雨季</li>
+            <li>织物篇：一台老织机的日常维护</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- M5 创作者矩阵 -->
+  <section id="creators" class="band" aria-labelledby="creatorTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="kick">CREATORS / 创作者</div>
+          <h2 id="creatorTitle">在美丰影视持续创作的六位作者<span class="sub">纪录、访谈、美食、手作、户外与情感，各有方法</span></h2>
+        </div>
+        <a class="more" href="#voices">社区评价 →</a>
+      </div>
+      <div class="author-cols">
+        <article class="author">
+          <div class="big" style="background:%23f0d79a;color:#17130a">林</div>
+          <div>
+            <h3>林砚舟 <span class="field">纪录 / 在地文化</span></h3>
+            <p>纪录片导演，长期拍摄城市与街巷题材，擅长用长镜头保留现场感。坚持「先蹲点，再开机」的工作方式，作品多聚焦普通人的日常秩序。已上线《山城十二帧》《城市走读》两个系列。</p>
+            <div class="nums"><span>作品 <b>46</b></span><span>粉丝 <b>12.8万</b></span></div>
+            <button class="link author-btn" data-author="林砚舟">查看作者档案</button>
+          </div>
+        </article>
+        <article class="author">
+          <div class="big" style="background:%232f4736;color:#f0d79a">苏</div>
+          <div>
+            <h3>苏晚棠 <span class="field">美食 / 户外</span></h3>
+            <p>美食与户外双线创作者，曾在小城经营餐厅五年，熟悉厨房里的每一个时间节点。镜头语言干净克制，偏好环境声与自然光，善于把食物和土地的关系讲清楚，作品节奏舒缓但不松散。</p>
+            <div class="nums"><span>作品 <b>38</b></span><span>粉丝 <b>9.6万</b></span></div>
+            <button class="link author-btn" data-author="苏晚棠">查看作者档案</button>
+          </div>
+        </article>
+        <article class="author">
+          <div class="big" style="background:%23dfe8dc;color:#24372c">程</div>
+          <div>
+            <h3>程未 <span class="field">后期 / 深度测评</span></h3>
+            <p>后期指导与器材测评作者，做过七年商业广告调色，擅长把复杂流程拆成可执行的步骤。测评风格偏实测与对照，喜欢给出预算内的替代方案，是社区里被引用最多的技术型创作者之一。</p>
+            <div class="nums"><span>作品 <b>63</b></span><span>粉丝 <b>15.4万</b></span></div>
+            <button class="link author-btn" data-author="程未">查看作者档案</button>
+          </div>
+        </article>
+        <article class="author">
+          <div class="big" style="background:#c9962c;color:#17130a">周</div>
+          <div>
+            <h3>周慕之 <span class="field">手作 / 工艺访谈</span></h3>
+            <p>手作纪录作者，曾做过家具设计与工坊学徒，熟悉从选材到上漆的完整流程。作品强调工序的完整性，不跳过等待与失败的部分，采访中常把镜头交给老师傅，让经验自己说话。</p>
+            <div class="nums"><span>作品 <b>27</b></span><span>粉丝 <b>6.2万</b></span></div>
+            <button class="link author-btn" data-author="周慕之">查看作者档案</button>
+          </div>
+        </article>
+        <article class="author">
+          <div class="big" style="background:%2310130f;color:#f0d79a">顾</div>
+          <div>
+            <h3>顾念安 <span class="field">情感 / 音频叙事</span></h3>
+            <p>音频叙事创作者，主持《深夜电台》系列，擅长把普通人的讲述剪成有呼吸感的段落。坚持真人真事、征得同意后播出，并在每期结尾提供心理援助渠道信息，社区口碑稳定。</p>
+            <div class="nums"><span>作品 <b>31</b></span><span>粉丝 <b>8.9万</b></span></div>
+            <button class="link author-btn" data-author="顾念安">查看作者档案</button>
+          </div>
+        </article>
+        <article class="author">
+          <div class="big" style="background:%23e8e2d2;color:#24372c">陆</div>
+          <div>
+            <h3>陆知远 <span class="field">行业观察 / 商业访谈</span></h3>
+            <p>行业观察作者，长期关注影像产业的制作流程与商业模式，访谈对象覆盖制片、发行与设备厂商。内容以数据和案例为主，习惯在片尾列出信息来源，帮助观众自行判断。</p>
+            <div class="nums"><span>作品 <b>52</b></span><span>粉丝 <b>11.3万</b></span></div>
+            <button class="link author-btn" data-author="陆知远">查看作者档案</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- M14 数据榜单 + M8 用户评价 -->
+  <section id="voices" aria-labelledby="voiceTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="kick">COMMUNITY / 榜单与口碑</div>
+          <h2 id="voiceTitle">美丰影视社区口碑与数据榜单<span class="sub">热度、新人、口碑三张榜单，以及来自观众与创作者的真实评价</span></h2>
+        </div>
+      </div>
+
+      <div class="rank-grid" style="margin-bottom:2.2rem">
+        <div class="rank">
+          <h3><span class="badge">热度榜</span>本周播放</h3>
+          <ol>
+            <li><b>山城十二帧 第二季</b><span>38.6万</span></li>
+            <li><b>光的配方 调色实战</b><span>21.4万</span></li>
+            <li><b>与导演陈叙的 47 分钟</b><span>17.2万</span></li>
+            <li><b>一城一味 第三集</b><span>15.8万</span></li>
+            <li><b>山野来信 秋季篇</b><span>13.7万</span></li>
+          </ol>
+        </div>
+        <div class="rank">
+          <h3><span class="badge">新人榜</span>新锐创作者</h3>
+          <ol>
+            <li><b>许一川</b><span>纪录短片</span></li>
+            <li><b>沈寄</b><span>城市探索</span></li>
+            <li><b>南野</b><span>萌宠日常</span></li>
+            <li><b>安行</b><span>健康运动</span></li>
+            <li><b>灯下</b><span>音乐现场</span></li>
+          </ol>
+        </div>
+        <div class="rank">
+          <h3><span class="badge">口碑榜</span>综合评分</h3>
+          <ol>
+            <li><b>匠人手记 木工篇</b><span>9.6 分</span></li>
+            <li><b>深夜电台 第七夜</b><span>9.4 分</span></li>
+            <li><b>城市走读 第十期</b><span>9.3 分</span></li>
+            <li><b>器材间 补光实测</b><span>9.1 分</span></li>
+            <li><b>一城一味 第三集</b><span>9.0 分</span></li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="quote-wrap">
+        <article class="quote">
+          <div class="stars" aria-label="五星好评">★★★★★</div>
+          <blockquote>《山城十二帧》是我今年看得最安静的一部片子。没有解说，没有煽情，就是把人放在街巷里，让他们自己说话。看完之后我真的去那条街走了一圈。</blockquote>
+          <footer><span class="avatar" style="background:%23f0d79a">何</span><b>何遇</b><span>观众</span><span class="src">来自站内评分</span></footer>
+        </article>
+        <article class="quote">
+          <div class="stars" aria-label="四星半评价">★★★★☆</div>
+          <blockquote>调色那期我反复看了三遍，把四步流程抄进自己的项目笔记里，成片质感确实有变化。唯一希望的是能补一版针对低配电脑的参数建议。</blockquote>
+          <footer><span class="avatar" style="background:%23dfe8dc">江</span><b>江野</b><span>创作者</span><span class="src">来自创作者互评</span></footer>
+        </article>
+        <article class="quote">
+          <div class="stars" aria-label="五星好评">★★★★★</div>
+          <blockquote>最打动我的是平台的审片反馈。投稿之后收到了一份很具体的时间线建议，不是客套话，是真的看完片子写的。这种专业度在别的地方很少见。</blockquote>
+          <footer><span class="avatar" style="background:%232f4736;color:#f0d79a">许</span><b>许一川</b><span>新锐创作者</span><span class="src">来自投稿反馈</span></footer>
+        </article>
+        <article class="quote">
+          <div class="stars" aria-label="四星评价">★★★★☆</div>
+          <blockquote>手作系列的节奏偏慢，但我很喜欢。看老师傅打磨一把椅子，比看十个快剪教程有用。希望能多出一些工序细节的补充说明，方便自己动手。</blockquote>
+          <footer><span class="avatar" style="background:#c9962c">于</span><b>于见山</b><span>社区用户</span><span class="src">来自站内评论</span></footer>
+        </article>
+        <article class="quote">
+          <div class="stars" aria-label="五星好评">★★★★★</div>
+          <blockquote>合作过一次品牌短片，从策划到交付流程很清楚，改片意见都能落到具体镜头，素材最后也完整归档给我们了，明年还会继续合作。</blockquote>
+          <footer><span class="avatar" style="background:%23e8e2d2">谢</span><b>谢秉文</b><span>品牌方代表</span><span class="src">来自企业回访</span></footer>
+        </article>
+        <article class="quote">
+          <div class="stars" aria-label="四星半评价">★★★★☆</div>
+          <blockquote>《深夜电台》的讲述方式很克制，不消费故事。每期结尾会给求助渠道，这个细节让我觉得这是一个负责任的平台，愿意一直听下去。</blockquote>
+          <footer><span class="avatar" style="background:%23f0d79a">池</span><b>池小满</b><span>观众</span><span class="src">来自站内评论</span></footer>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- S7 辅助区：企业动态 + 合作伙伴 -->
+  <section id="updates" class="band-dark" aria-labelledby="updateTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="kick">NEWS / 企业动态</div>
+          <h2 id="updateTitle">美丰影视官方发布与更新日志<span class="sub">内容上线、企划进展与合作信息</span></h2>
+        </div>
+        <a class="more" href="#faq">常见问题 →</a>
+      </div>
+      <div class="two-col">
+        <ul class="timeline">
+          <li>
+            <span class="date">2026-11-28</span>
+            <div><h3>《山城十二帧》第二季正式上线</h3><p>首批 4 集已发布，新增人物回访章节，全部素材提供 4K 母版，支持高清下载存档。</p></div>
+          </li>
+          <li>
+            <span class="date">2026-11-20</span>
+            <div><h3>「冬日影像征集」开启投稿</h3><p>面向社区征集 3 至 10 分钟短片，截止 12 月 20 日，入选作品获得调色与混音支持。</p></div>
+          </li>
+          <li>
+            <span class="date">2026-11-12</span>
+            <div><h3>后期工作坊第 6 期开放报名</h3><p>主题为「纪录片的现场声音处理」，线下限额 24 人，报名后需提交一份 2 分钟样片。</p></div>
+          </li>
+          <li>
+            <span class="date">2026-10-30</span>
+            <div><h3>内容版权档案系统完成升级</h3><p>素材、音乐与肖像授权可分项归档，创作者可在后台下载授权凭证，方便企业项目交付。</p></div>
+          </li>
+          <li>
+            <span class="date">2026-10-18</span>
+            <div><h3>与三家地方文化机构达成合作</h3><p>共同推进地方影像记录计划，首批项目覆盖旧城改造与非遗手工艺两类题材。</p></div>
+          </li>
+        </ul>
+        <div>
+          <h3 style="font-size:.95rem;font-weight:800;margin-bottom:.9rem">合作品牌与伙伴</h3>
+          <div class="partners">
+            <div class="partner"><span class="dot" style="background:#f0d79a;color:#17130a">山</span>山行户外</div>
+            <div class="partner"><span class="dot" style="background:#dfe8dc;color:#24372c">木</span>木言家具</div>
+            <div class="partner"><span class="dot" style="background:#c9962c;color:#17130a">拾</span>拾光咖啡</div>
+            <div class="partner"><span class="dot" style="background:#e8e2d2;color:#24372c">城</span>城市文化馆</div>
+            <div class="partner"><span class="dot" style="background:#2f4736;color:#f0d79a">镜</span>镜界器材</div>
+            <div class="partner"><span class="dot" style="background:#10130f;color:#f0d79a">青</span>青禾公益</div>
+          </div>
+          <p style="font-size:.8rem;opacity:.72;margin-top:1rem;line-height:1.8">合作覆盖设备、家居、餐饮、公共文化与公益组织，我们与伙伴共同发起创作挑战与线下放映，欢迎通过投稿入口提交合作意向。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- M9 创作灵感 + M12 FAQ -->
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="kick">HELP / 灵感与帮助</div>
+          <h2 id="faqTitle">创作灵感与常见问题<span class="sub">给正在准备下一部作品的你</span></h2>
+        </div>
+      </div>
+      <div class="two-col">
+        <div>
+          <h3 style="font-size:1rem;font-weight:800;margin-bottom:.8rem">本周创作灵感</h3>
+          <div class="rank" style="margin-bottom:1rem">
+            <h3><span class="badge">脚本</span>三个可执行的短片结构</h3>
+            <ol>
+              <li><b>一天时间线</b><span>跟随一个人从清晨到深夜</span></li>
+              <li><b>一件物品的旅程</b><span>用物串起三段人物故事</span></li>
+              <li><b>两种声音的对话</b><span>让环境声承担叙事</span></li>
+            </ol>
+          </div>
+          <div class="rank">
+            <h3><span class="badge">剪辑</span>被验证过的节奏建议</h3>
+            <ol>
+              <li><b>前 15 秒给一个具体动作</b><span>不要先给空镜</span></li>
+              <li><b>每 3 分钟换一次景别层次</b><span>避免视觉疲劳</span></li>
+              <li><b>结尾留 5 秒环境声</b><span>让情绪落地</span></li>
+            </ol>
+          </div>
+        </div>
+        <div class="faq" style="grid-template-columns:1fr">
+          <details open>
+            <summary>如何向美丰影视投稿？</summary>
+            <p>点击页面上方「投稿」按钮，填写作品标题、简介与素材链接即可。我们建议先阅读投稿规范，确认画幅、时长与授权材料齐全，审核周期通常为 5 至 7 个工作日。</p>
+          </details>
+          <details>
+            <summary>平台对画质和格式有什么要求？</summary>
+            <p>官方发布内容建议交付不低于 4K 的母版，帧率保持项目原始设置，音频分轨提交。若为手机拍摄，也欢迎投稿，我们会提供一次免费的技术诊断。</p>
+          </details>
+          <details>
+            <summary>入选作品会有哪些支持？</summary>
+            <p>入选作品可获得调色、混音与字幕支持各一次，并在官网首页与专题页展映。重点作品还会进入线下看片会，与社区创作者面对面交流。</p>
+          </details>
+          <details>
+            <summary>作品版权归谁所有？</summary>
+            <p>版权始终归创作者所有。平台仅在获得授权后用于展映与推广，授权范围与期限会在投稿确认时明确列出，创作者可随时申请下架。</p>
+          </details>
+          <details>
+            <summary>企业合作如何对接？</summary>
+            <p>可通过投稿入口选择「企业合作」类型，或直接联系官方邮箱。我们会在两个工作日内回复，并提供包含策划、拍摄、后期与分发的方案建议。</p>
+          </details>
+          <details>
+            <summary>可以在平台下载素材或成片吗？</summary>
+            <p>经创作者授权的公开作品支持高清下载存档，需登录后操作。未授权内容仅提供在线观看，不提供下载，这也是我们保护原创的一部分。</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- M13 联系 / 投稿 CTA -->
+  <section aria-labelledby="ctaTitle" style="padding-top:0">
+    <div class="wrap">
+      <div class="cta">
+        <div>
+          <h2 id="ctaTitle">把你的下一部作品，交给美丰影视</h2>
+          <p>无论是纪录长片、人物访谈，还是一段三分钟的生活记录，我们都愿意认真看完。官方投稿通道长期开放，社区征集与创作挑战同步进行中。</p>
+          <div class="actions">
+            <button class="btn btn-gold" id="submitBtn2">立即投稿</button>
+            <button class="btn btn-ghost" id="copyMail">复制联系邮箱</button>
+            <button class="btn btn-ghost share-btn">分享本页</button>
+          </div>
+        </div>
+        <div class="cta-side">
+          <ul>
+            <li><span class="k">邮箱</span>create@meifeng-film.example</li>
+            <li><span class="k">投稿</span>官网首页投稿入口，5 至 7 个工作日反馈</li>
+            <li><span class="k">合作</span>品牌短片、活动记录、长期影像计划</li>
+            <li><span class="k">社区</span>月度命题创作 · 线下看片会 · 作品互评</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- S8 页脚 -->
+<footer class="site" id="footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="#top" aria-label="返回顶部">
+          <span class="mark" aria-hidden="true">
+            <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><path d="M20 14h10v36H20zM34 14h10l9 18-9 18H34l9-18z" fill="#f2b03d"/></svg>
+          </span>
+          <span class="name">美丰影视<small>MEIFENG FILM</small></span>
+        </a>
+        <p>美丰影视官方网站 · 原创视频内容平台。我们深耕影像创作与社区内容生态，以专业标准服务创作者与企业，持续输出高品质、正版的影像作品。</p>
+      </div>
+      <div class="foot-col">
+        <h3>内容</h3>
+        <ul>
+          <li><a href="#videos">原创视频</a></li>
+          <li><a href="#topics">专题企划</a></li>
+          <li><a href="#creators">创作者矩阵</a></li>
+          <li><a href="#voices">社区榜单</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h3>关于</h3>
+        <ul>
+          <li><a href="#explain">品牌故事</a></li>
+          <li><a href="#updates">企业动态</a></li>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#footer">联系我们</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h3>服务</h3>
+        <ul>
+          <li><a href="#faq">投稿规范</a></li>
+          <li><a href="#faq">企业合作</a></li>
+          <li><a href="#faq">版权说明</a></li>
+          <li><a href="#topics">创作挑战</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 美丰影视官方网站 版权所有 · 持续运营中</span>
+      <span>备案号：沪ICP备00000000号 · 增值电信业务经营许可证 沪B2-00000000</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="modalMask">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="close" id="modalClose" aria-label="关闭">×</button>
+    <h3 id="modalTitle">投稿</h3>
+    <div id="modalBody">
+      <p>填写基本信息后提交，我们会在 5 至 7 个工作日内完成初审并回复。</p>
+      <div class="field"><label for="mName">作品标题</label><input id="mName" type="text" placeholder="例如：山城十二帧 第二季"></div>
+      <div class="field"><label for="mLink">素材链接</label><input id="mLink" type="text" placeholder="请填写可访问的素材地址"></div>
+      <div class="field"><label for="mNote">作品简介</label><textarea id="mNote" rows="3" placeholder="简要说明内容、时长与拍摄方式"></textarea></div>
+      <div class="actions"><button class="btn btn-gold" id="modalSend">提交投稿</button></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var $ = function(s,el){return (el||document).querySelector(s);};
+  var $$ = function(s,el){return Array.prototype.slice.call((el||document).querySelectorAll(s));};
+
+  /* Toast */
+  var toastEl = $('#toast'), toastTimer;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){toastEl.classList.remove('show');},2200);
+  }
+
+  /* 移动端导航 */
+  var burger = $('#burger'), nav = $('#mainNav');
+  burger.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded', String(open));
+  });
+  $$('#mainNav a').forEach(function(a){
+    a.addEventListener('click', function(){
+      nav.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+    });
+  });
+
+  /* 搜索前端反馈 */
+  var input = $('#searchInput'), result = $('#searchResult');
+  var index = [
+    '山城十二帧 第二季','光的配方 调色实战','与导演陈叙的 47 分钟',
+    '一城一味 第三集','城市走读 第十期','匠人手记 木工篇','深夜电台 第七夜',
+    '器材间 补光实测','山野来信 秋季篇','冬日影像征集','美丰影视品牌故事'
+  ];
+  function renderSearch(){
+    var q = input.value.trim();
+    if(!q){ result.classList.remove('show'); result.innerHTML=''; return; }
+    var hits = index.filter(function(t){return t.indexOf(q) > -1;}).slice(0,5);
+    result.innerHTML = '';
+    if(hits.length){
+      hits.forEach(function(t){
+        var p = document.createElement('p');
+        p.className = 'hit';
+        p.textContent = t;
+        p.addEventListener('click', function(){
+          input.value = t;
+          result.classList.remove('show');
+          toast('已定位相关内容：' + t);
+        });
+        result.appendChild(p);
+      });
+    }else{
+      var p = document.createElement('p');
+      p.className = 'empty';
+      p.textContent = '未找到「' + q + '」，试试“纪录”“调色”“手作”等关键词';
+      result.appendChild(p);
+    }
+    result.classList.add('show');
+  }
+  input.addEventListener('input', renderSearch);
+  input.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){
+      var q = input.value.trim();
+      toast(q ? '正在搜索：' + q : '请输入关键词');
+      result.classList.remove('show');
+    }
+  });
+  document.addEventListener('click', function(e){
+    if(!e.target.closest('.search')) result.classList.remove('show');
+  });
+
+  /* 点赞 */
+  $$('.like-btn').forEach(function(btn){
+    var base = parseInt(btn.dataset.count || '0', 10);
+    var numEl = btn.querySelector('b');
+    var on = false;
+    btn.addEventListener('click', function(){
+      on = !on;
+      var n = base + (on ? 1 : 0);
+      numEl.textContent = n;
+      btn.classList.toggle('active', on);
+      toast(on ? '已点赞' : '已取消点赞');
+    });
+  });
+
+  /* 收藏 */
+  $$('.fav-btn').forEach(function(btn){
+    var on = false;
+    btn.addEventListener('click', function(){
+      on = !on;
+      btn.classList.toggle('active', on);
+      btn.innerHTML = '<span aria-hidden="true">' + (on ? '★' : '☆') + '</span> ' + (on ? '已收藏' : '收藏');
+      toast(on ? '已加入收藏' : '已取消收藏');
+    });
+  });
+
+  /* 分享弹窗 */
+  var mask = $('#modalMask'), modalTitle = $('#modalTitle'), modalBody = $('#modalBody');
+  var defaultBody = modalBody.innerHTML;
+  function openModal(title, html){
+    modalTitle.textContent = title;
+    modalBody.innerHTML = html;
+    mask.classList.add('show');
+  }
+  function closeModal(){ mask.classList.remove('show'); }
+  $('#modalClose').addEventListener('click', closeModal);
+  mask.addEventListener('click', function(e){ if(e.target === mask) closeModal(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeModal(); });
+
+  $$('.share-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      openModal('分享到社区', '<p>选择分享渠道，把美丰影视的原创内容推荐给更多朋友。</p>' +
+        '<div class="share-row">' +
+          '<button data-ch="微信">微信</button>' +
+          '<button data-ch="微博">微博</button>' +
+          '<button data-ch="QQ">QQ</button>' +
+          '<button data-ch="复制链接">复制链接</button>' +
+        '</div>');
+    });
+  });
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('.share-row button');
+    if(!b) return;
+    var ch = b.dataset.ch;
+    if(ch === '复制链接'){
+      copyText('https://meifeng-film.example/', '链接已复制，可以分享给朋友了');
+    }else{
+      toast('已打开' + ch + '分享面板');
+    }
+    closeModal();
+  });
+
+  /* 复制 */
+  function copyText(text, okMsg){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ toast(okMsg); }, fallback);
+    }else{ fallback(); }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try{ document.execCommand('copy'); toast(okMsg); }
+      catch(err){ toast('复制失败，请手动选择文本'); }
+      document.body.removeChild(ta);
+    }
+  }
+  $$('.copy-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      copyText('https://meifeng-film.example/video/' + encodeURIComponent(btn.dataset.title || 'item'), '作品链接已复制');
+    });
+  });
+  $('#copyMail').addEventListener('click', function(){
+    copyText('create@meifeng-film.example', '联系邮箱已复制');
+  });
+
+  /* 投稿入口 */
+  var submit1 = $('#submitBtn'), submit2 = $('#submitBtn2');
+  function openSubmit(){
+    modalTitle.textContent = '投稿';
+    modalBody.innerHTML = defaultBody;
+    mask.classList.add('show');
+  }
+  submit1.addEventListener('click', openSubmit);
+  submit2.addEventListener('click', openSubmit);
+  document.addEventListener('click', function(e){
+    if(e.target.id === 'modalSend'){
+      var t = $('#mName') ? $('#mName').value.trim() : '';
+      if(!t){ toast('请先填写作品标题'); return; }
+      closeModal();
+      toast('投稿已提交，我们将尽快回复');
+    }
+  });
+
+  /* 作者档案弹窗 */
+  var authorInfo = {
+    '林砚舟': '纪录片导演，代表作《山城十二帧》《城市走读》。工作方式：先蹲点 7 天，再决定机位。偏好自然光与环境声，主张“把讲述权交还给被拍的人”。',
+    '苏晚棠': '美食与户外双线创作者，作品《一城一味》《山野来信》。镜头干净克制，擅长把食物与土地的关系讲清楚，常用固定机位与长镜头。',
+    '程未': '后期指导与器材测评作者，做过七年商业广告调色。内容偏实测与对照，会给出预算内的替代方案，社区里被引用最多的技术型创作者之一。',
+    '周慕之': '手作纪录作者，曾做过家具设计与工坊学徒。《匠人手记》系列完整呈现工序、等待与失败，采访中常把镜头交给老师傅。',
+    '顾念安': '音频叙事创作者，主持《深夜电台》。坚持真人真事、征得同意后播出，并在每期结尾提供心理援助渠道信息。',
+    '陆知远': '行业观察作者，关注影像产业的制作流程与商业模式。内容以数据和案例为主，习惯在片尾列出信息来源。'
+  };
+  $$('.author-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var name = btn.dataset.author;
+      openModal('创作者档案 · ' + name, '<p>' + authorInfo[name] + '</p><p style="margin-top:.8rem">如需联系作者或申请合作，请通过投稿入口提交说明。</p>');
+    });
+  });
+
+  /* 回到顶部 */
+  var toTop = $('#toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 620);
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* 锚点滚动提示 */
+  $$('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click', function(){
+      var id = a.getAttribute('href');
+      if(id && id.length > 1 && !document.querySelector(id)) return;
+    });
+  });
+})();
+</script>
+</body>
+            </html>
